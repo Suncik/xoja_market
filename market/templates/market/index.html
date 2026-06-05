@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xo'ja Market - Mahallangizdagi yangilik manzili</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ASOSIY STILLAR */
+        :root {
+            --primary-color: #E63946;
+            --primary-gradient: linear-gradient(135deg, #FF6B6B, #E63946);
+            --bg-light: #FFF5F5;
+            --text-dark: #1A1A1A;
+            --text-muted: #707070;
+            --card-border-radius: 20px;
+            --transition-smooth: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #FFF9F9;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAV */
+        header {
+            background-color: #FFF;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .logo-icon {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 10px 12px;
+            border-radius: 12px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-visit {
+            background-color: #FFA494;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 164, 148, 0.4);
+        }
+
+        .cart-trigger {
+            position: relative;
+            background: white;
+            border: 1px solid #EEE;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .cart-trigger:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: radial-gradient(circle, rgba(255,245,245,1) 0%, rgba(255,249,249,0) 70%);
+        }
+
+        .badge-info {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-dark);
+            border: 1px solid #DDD;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* "BIZDA NIMALAR BOR" BLOKI */
+        .features-box {
+            background-color: #FFEAEA;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            padding: 30px;
+            border-radius: var(--card-border-radius);
+            text-align: left;
+        }
+
+        .features-box h3 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .features-list li::before {
+            content: "+";
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* BO'LIMLAR (CATEGORIES) GRID */
+        .section-title-badge {
+            background-color: #FFEAEA;
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid #F0F0F0;
+            padding: 30px;
+            border-radius: var(--card-border-radius);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+
+        .cat-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Kategoriya ranglari va fonlari */
+        .cat-meva { background-color: #E8F5E9; color: #2E7D32; }
+        .cat-sut { background-color: #E3F2FD; color: #1565C0; }
+        .cat-non { background-color: #FFF8E1; color: #F57F17; }
+        .cat-gosht { background-color: #FFEBEE; color: #C62828; }
+        .cat-ichimlik { background-color: #E0F7FA; color: #00838F; }
+        .cat-maishiy { background-color: #F3E5F5; color: #6A1B9A; }
+
+        .category-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* BIZNING TOKCHAMIZ (MAHSULOTLAR VITRINASI) */
+        .showcase {
+            background: white;
+            padding: 60px 0;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid #EAEAEB;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border: 1px solid #E0E0E0;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--card-border-radius);
+            border: 1px solid #F0F0F0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prod-image-area {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            position: relative;
+        }
+
+        .unit-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .prod-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .prod-details h5 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .prod-cat-name {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .prod-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price-box {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .price-box span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .btn-add-cart {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.05);
+        }
+
+        /* NEGA XO'JA MARKET & STATISTIKA */
+        .why-us {
+            padding: 80px 0;
+            background-color: #FFF5F5;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .why-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--card-border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+        }
+
+        .why-card .icon {
+            width: 35px;
+            height: 35px;
+            background-color: #FFEAEA;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .why-card h4 { margin-bottom: 8px; font-size: 15px; }
+        .why-card p { color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid #EAEAEA;
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background-color: #DDD;
+        }
+
+        .stat-item h2 { font-size: 36px; font-weight: 800; margin-bottom: 5px; }
+        .stat-item h2 span { color: var(--primary-color); }
+        .stat-item p { color: var(--text-muted); font-size: 13px; }
+
+        /* ALOQA VA XARITA */
+        .contact-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .contact-info-card {
+            background: white;
+            border: 1px solid #F0F0F0;
+            padding: 40px;
+            border-radius: var(--card-border-radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+        }
+
+        .contact-info-card h3 { font-size: 24px; margin-bottom: 25px; }
+
+        .info-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-row i {
+            color: var(--primary-color);
+            background-color: #FFEAEA;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 3px;
+        }
+
+        .info-text h5 { font-size: 14px; margin-bottom: 2px; color: var(--text-muted); }
+        .info-text p { font-size: 15px; font-weight: 500; }
+
+        .btn-route {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.2);
+        }
+
+        .map-mock {
+            background-color: #FFEAEA;
+            border-radius: var(--card-border-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: radial-gradient(#FFD2D2 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .map-marker-center {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(230,57,70,0.3);
+        }
+
+        /* CTA BLOKI */
+        .cta-block {
+            background-color: #FFEAEA;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .cta-block h2 { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+        .cta-block p { color: var(--text-muted); margin-bottom: 25px; }
+
+        /* FOOTER */
+        footer {
+            background: white;
+            padding: 60px 0 30px;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo-desc p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .footer-col h4 { font-size: 16px; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; display: grid; gap: 10px; }
+        .footer-col ul a { text-decoration: none; color: var(--text-muted); font-size: 14px; transition: var(--transition-smooth); }
+        .footer-col ul a:hover { color: var(--primary-color); }
+
+        /* SAVAT DRAWER (MODAL OYNA) */
+        .cart-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
+            z-index: 200;
+            display: none;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            height: 100%;
+            background: white;
+            z-index: 201;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease-in-out;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid #EEE;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 { font-size: 20px; font-weight: 700; }
+        .close-cart { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); }
+
+        .cart-body {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FFF9F9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .item-info h4 { font-size: 15px; margin-bottom: 2px; }
+        .item-info p { font-size: 12px; color: var(--text-muted); }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid #DDD;
+            border-radius: 15px;
+            padding: 4px 8px;
+        }
+
+        .quantity-control button {
+            background: none; border: none; cursor: pointer; font-weight: bold; color: var(--primary-color);
+        }
+
+        .btn-delete-item {
+            color: #AAA; background: none; border: none; cursor: pointer; font-size: 12px; margin-top: 5px; display: block;
+        }
+
+        /* SAVAT FORMASI */
+        .delivery-tabs {
+            display: flex;
+            background: #F5F5F5;
+            padding: 4px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .del-tab {
+            flex: 1; text-align: center; padding: 8px; border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 13px;
+        }
+
+        .del-tab.active { background: var(--primary-color); color: white; }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px 15px; border: 1px solid #DDD; border-radius: 10px; outline: none; font-size: 14px;
+        }
+
+        .btn-geo {
+            width: 100%; background: #FFEAEA; color: var(--primary-color); border: 1px dashed var(--primary-color);
+            padding: 12px; border-radius: 10px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px;
+        }
+
+        .cart-footer {
+            padding: 25px; border-top: 1px solid #EEE; background: white;
+        }
+
+        .total-row {
+            display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; margin-bottom: 15px;
+        }
+
+        .btn-submit-order {
+            width: 100%; background: var(--primary-gradient); color: white; border: none; padding: 15px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 15px rgba(230,57,70,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Savat</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body">
+            <div id="cartItemsContainer">
+                <p style="color: var(--text-muted); text-align: center;">Savat bo'sh</p>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #EEE; margin: 20px 0;">
+
+            <div class="delivery-tabs">
+                <div class="del-tab active">Yetkazib berish</div>
+                <div class="del-tab">Olib ketish</div>
+            </div>
+
+            <div class="form-group">
+                <label>Ism</label>
+                <input type="text" placeholder="Ismingiz">
+            </div>
+            <div class="form-group">
+                <label>Telefon *</label>
+                <input type="text" placeholder="+998 (__) ___-__-__" value="+998 ">
+            </div>
+            <div class="form-group">
+                <label>Manzil *</label>
+                <input type="text" placeholder="Ko'cha, uy, kvartira">
+            </div>
+            
+            <button class="btn-geo"><i class="fa-solid fa-location-dot"></i> Joylashuvni aniqlash</button>
+
+            <div class="form-group">
+                <label>Izoh</label>
+                <textarea rows="2" placeholder="Qo'shimcha izoh (ixtiyoriy)"></textarea>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Jami:</span>
+                <span id="cartTotalSum">0 so'm</span>
+            </div>
+            <button class="btn-submit-order">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-wrapper">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+                Xo'ja Market
+            </a>
+            <nav>
+                <a href="#bo'limlar">Bo'limlar</a>
+                <a href="#mahsulotlar">Mahsulotlar</a>
+                <a href="#nega-biz">Nega biz</a>
+                <a href="#manzil">Manzil</a>
+                <a href="#" class="btn-visit">Bizga keling</a>
+                <div class="cart-trigger" id="openCart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartBadgeCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge-info">Mahalla supermarketi</span>
+            <h1>Mahallangizdagi<br><span>yangilik</span> manzili</h1>
+            <p>Har kuni yangi mahsulot, hamyonbop narxlar va do'stona xizmat — bularning barchasi bitta qulay do'konda.</p>
+            <div class="hero-buttons">
+                <a href="#mahsulotlar" class="btn-primary">Mahsulotlarni ko'rish</a>
+                <a href="#manzil" class="btn-secondary">Manzil</a>
+            </div>
+
+            <div class="features-box">
+                <h3>Bizda nimalar bor:</h3>
+                <ul class="features-list">
+                    <li>Yangi sabzavot, mevalar va ko'katlar</li>
+                    <li>Sut mahsulotlari va issiq non</li>
+                    <li>Go'sht, baliq va ichimliklar</li>
+                    <li>Maishiy mollar — hamyonbop narxlarda</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="bo'limlar" style="padding: 40px 0;">
+        <div class="section-header">
+            <span class="section-title-badge">Bo'limlar</span>
+            <h2>Kuningiz uchun kerak<br>bo'lgan hamma narsa</h2>
+            <p>Bo'limni bosing — mahsulotlar pastda filtrlanadi.</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card" onclick="setFilter('meva')">
+                <div class="cat-icon-wrapper cat-meva"><i class="fa-solid fa-leaf"></i></div>
+                <h4>Sabzavot & mevalar</h4>
+                <p>Har tongda yangilanadi, mahalliy fermerlardan.</p>
+            </div>
+            <div class="category-card" onclick="setFilter('sut')">
+                <div class="cat-icon-wrapper cat-sut"><i class="fa-solid fa-bottle-water"></i></div>
+                <h4>Sut mahsulotlari</h4>
+                <p>Sut, qatiq, pishloq, sariyog' — doim yangi.</p>
+            </div>
+            <div class="category-card" onclick="setFilter('non')">
+                <div class="cat-icon-wrapper cat-non"><i class="fa-solid fa-stroopwafel"></i></div>
+                <h4>Non & shirinliklar</h4>
+                <p>Issiq non va shirinliklar kuniga bir necha bor.</p>
+            </div>
+            <div class="category-card" onclick="setFilter('gosht')">
+                <div class="cat-icon-wrapper cat-gosht"><i class="fa-solid fa-drumstick-bite"></i></div>
+                <h4>Go'sht & baliq</h4>
+                <p>Tekshirilgan, yangi mahsulotlar, ishonchli ta'minot.</p>
+            </div>
+            <div class="category-card" onclick="setFilter('ichimlik')">
+                <div class="cat-icon-wrapper cat-ichimlik"><i class="fa-solid fa-wine-glass"></i></div>
+                <h4>Ichimliklar</h4>
+                <p>Suv, sharbat, choy-qahva va salqin ichimliklar.</p>
+            </div>
+            <div class="category-card" onclick="setFilter('maishiy')">
+                <div class="cat-icon-wrapper cat-maishiy"><i class="fa-solid fa-bag-shopping"></i></div>
+                <h4>Maishiy mollar</h4>
+                <p>Uy uchun vositalar, gigiyena va tozalik mahsulotlari.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase" id="mahsulotlar">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-title-badge">Mahsulotlar</span>
+                <h2>Bizning tokchamiz</h2>
+                <p>Bo'lim tanlang yoki qidiring — narxlar so'mda.</p>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab-btn active" id="tab-all" onclick="setFilter('all')">Hammasi</button>
+                <button class="tab-btn" id="tab-meva" onclick="setFilter('meva')">Sabzavot & mevalar</button>
+                <button class="tab-btn" id="tab-sut" onclick="setFilter('sut')">Sut mahsulotlari</button>
+                <button class="tab-btn" id="tab-non" onclick="setFilter('non')">Non & shirinliklar</button>
+                <button class="tab-btn" id="tab-gosht" onclick="setFilter('gosht')">Go'sht & baliq</button>
+                <button class="tab-btn" id="tab-ichimlik" onclick="setFilter('ichimlik')">Ichimliklar</button>
+                <button class="tab-btn" id="tab-maishiy" onclick="setFilter('maishiy')">Maishiy mollar</button>
+            </div>
+
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" oninput="searchProducts()" placeholder="Mahsulot qidirish...">
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                </div>
+        </div>
+    </section>
+
+    <section class="why-us" id="nega-biz">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-title-badge">Nega Xo'ja Market</span>
+                <h2>Mahalla uchun, mahalla bilan</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="icon"><i class="fa-solid fa-leaf"></i></div>
+                    <h4>Yangi va mahalliy</h4>
+                    <p>Mahsulotlar har kuni yangilanadi, ko'pi mahalliy ishlab chiqaruvchilardan.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <h4>Hamyonbop narx</h4>
+                    <p>Adolatli, barqaror narxlar va muntazam chegirmalar.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h4>Qulay joylashuv</h4>
+                    <p>Mahalla markazida, piyoda 15 daqiqada yetib kelasiz.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fa-solid fa-user-group"></i></div>
+                    <h4>Do'stona xizmat</h4>
+                    <p>Sizni taniydigan xodimlar va kutishsiz zamonaviy kassa.</p>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <h2>2 500<span>+</span></h2>
+                    <p>Mahsulot turi</p>
+                </div>
+                <div class="stat-item">
+                    <h2>08–23</h2>
+                    <p>Har kuni ochiq</p>
+                </div>
+                <div class="stat-item">
+                    <h2>15 <span>daq</span></h2>
+                    <p>Piyoda masofa</p>
+                </div>
+                <div class="stat-item">
+                    <h2>100<span>%</span></h2>
+                    <p>Yangi mahsulot kafolati</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="manzil">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-title-badge">Manzil & aloqa</span>
+                <h2>Bizni topish oson</h2>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info-card">
+                    <h3>Aloqa</h3>
+                    <div class="info-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="info-text">
+                            <h5>Manzil</h5>
+                            <p>Toshkent sh., [tuman], [ko'cha, uy]</p>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="info-text">
+                            <h5>Telefon</h5>
+                            <p>+998 (__) ___-__-__</p>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <div class="info-text">
+                            <h5>Telegram</h5>
+                            <p>@xoja_market</p>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fa-solid fa-clock"></i>
+                        <div class="info-text">
+                            <h5>Ish vaqti</h5>
+                            <p>Har kuni 08:00 – 23:00</p>
+                        </div>
+                    </div>
+                    <button class="btn-route">Yo'l ko'rsatma</button>
+                </div>
+
+                <div class="map-mock">
+                    <div class="map-marker-center">
+                        <i class="fa-solid fa-store" style="font-size: 24px; margin-bottom: 5px;"></i>
+                        <h4>Xo'ja Market</h4>
+                        <p style="font-size: 11px; opacity: 0.8;">Mahalla markazida</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-block">
+        <div class="container">
+            <h2>Bugun bir kelib ko'ring</h2>
+            <p>Yangi mahsulotlar sizni kutmoqda.</p>
+            <div style="display: flex; justify-content: center; gap: 15px;">
+                <a href="#" class="btn-primary" style="background: #FF6B6B;">Qo'ng'iroq qilish</a>
+                <a href="#manzil" class="btn-secondary">Manzilni ko'rish</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-logo-desc">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+                    Xo'ja Market
+                </a>
+                <p>Mahallangizdagi yangilik manzili. Yangi mahsulot, hamyonbop narx va do'stona xizmat — har kuni.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Bo'limlar</h4>
+                <ul>
+                    <li><a href="#" onclick="setFilter('meva')">Sabzavot & mevalar</a></li>
+                    <li><a href="#" onclick="setFilter('sut')">Sut mahsulotlari</a></li>
+                    <li><a href="#" onclick="setFilter('non')">Non & shirinliklar</a></li>
+                    <li><a href="#" onclick="setFilter('ichimlik')">Ichimliklar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Market</h4>
+                <ul>
+                    <li><a href="#mahsulotlar">Mahsulotlar</a></li>
+                    <li><a href="#nega-biz">Nega biz</a></li>
+                    <li><a href="#manzil">Manzil</a></li>
+                    <li><a href="#">Yuqoriga</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Aloqa</h4>
+                <ul>
+                    <li style="color: var(--text-muted); font-size: 14px;">+998 (__) ___-__-__</li>
+                    <li><a href="#">@xoja_market</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li style="color: var(--text-muted); font-size: 14px;">08:00–23:00</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // 🔴 Django bazasidagi mahsulotlarni JavaScript massiviga to'g'ri o'tkazamiz
+        let productsDatabase = [];     // let bo'lishi kerak, const emas!
+        let currentFilter = 'all';
+        let cart = {};
+        
+        // Mahsulotlarni yuklash
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products/');
+                const data = await response.json();
+                productsDatabase = data;
+                console.log("Yuklangan mahsulotlar soni:", productsDatabase.length);
+                renderProducts(productsDatabase);
+            } catch (error) {
+                console.error("Xatolik:", error);
+                productsDatabase = [];
+                renderProducts([]);
+            }
+        }
+        
+        // Sahifa yuklanganda
+        loadProducts();
+    
+        // Mahsulotlarni ekranga chiqarish funksiyasi
+        function renderProducts(productsList) {
+            const grid = document.getElementById('productsGrid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            
+            if (productsList.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--text-muted); grid-column: 1/-1;">Hech qanday mahsulot topilmadi.</p>';
+                return;
+            }
+            
+            productsList.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="prod-image-area" style="background-color: ${p.color}">
+                        <span class="unit-badge">${p.unit}</span>
+                        ${p.icon}
+                    </div>
+                    <div class="prod-details">
+                        <h5>${p.name}</h5>
+                        <div class="prod-cat-name">${getCategoryLabel(p.category)}</div>
+                        <div class="prod-footer">
+                            <div class="price-box">${p.price.toLocaleString()} <span>so'm/${p.unit.split(' ')[1] || 'dona'}</span></div>
+                            <button class="btn-add-cart" onclick="addToCart(${p.id})">+</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    
+        // Kategoriyaning chiroyli nomini ko'rsatish
+        function getCategoryLabel(catSlug) {
+            // Bu yerga bazadagi Category modelining slug maydoniga nima yozgan bo'lsangiz o'shani kiriting
+            const labels = { 
+                'meva': 'Sabzavot & mevalar', 
+                'sut': 'Sut mahsulotlari', 
+                'non': 'Non & shirinliklar', 
+                'gosht': 'Go\'sht & baliq', 
+                'ichimlik': 'Ichimliklar', 
+                'maishiy': 'Maishiy mollar' 
+            };
+            return labels[catSlug] || catSlug;
+        }
+    
+        // Filtrni o'rnatish
+        function setFilter(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeTab = document.getElementById(`tab-${category}`) || document.getElementById('tab-all');
+            if(activeTab) activeTab.classList.add('active');
+    
+            filterAndSearch();
+        }
+    
+        // Qidiruv va Filtrni birga ishlash mexanizmi
+        function filterAndSearch() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = productsDatabase;
+    
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+    
+            if (searchText) {
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(searchText));
+            }
+    
+            renderProducts(filtered);
+        }
+    
+        function searchProducts() {
+            filterAndSearch();
+        }
+    
+        // --- SAVAT LOGIKASI ---
+        function addToCart(id) {
+            if (cart[id]) {
+                cart[id]++;
+            } else {
+                cart[id] = 1;
+            }
+            updateCartUI();
+        }
+    
+        function updateCartQuantity(id, delta) {
+            if (cart[id]) {
+                cart[id] += delta;
+                if (cart[id] <= 0) {
+                    delete cart[id];
+                }
+                updateCartUI();
+            }
+        }
+    
+        function removeFromCart(id) {
+            delete cart[id];
+            updateCartUI();
+        }
+    
+        function updateCartUI() {
+            let totalItems = 0;
+            let totalSum = 0;
+            const container = document.getElementById('cartItemsContainer');
+            if(!container) return;
+            container.innerHTML = '';
+    
+            Object.keys(cart).forEach(id => {
+                const product = productsDatabase.find(p => p.id == id);
+                if(product) {
+                    const quantity = cart[id];
+                    totalItems += quantity;
+                    totalSum += product.price * quantity;
+    
+                    const itemRow = document.createElement('div');
+                    itemRow.className = 'cart-item';
+                    itemRow.innerHTML = `
+                        <div class="item-info">
+                            <h4>${product.name}</h4>
+                            <p>${product.price.toLocaleString()} so'm/${product.unit.split(' ')[1] || 'dona'}</p>
+                            <button class="btn-delete-item" onclick="removeFromCart(${id})">o'chirish</button>
+                        </div>
+                        <div class="quantity-control">
+                            <button onclick="updateCartQuantity(${id}, -1)">-</button>
+                            <span>${quantity}</span>
+                            <button onclick="updateCartQuantity(${id}, 1)">+</button>
+                        </div>
+                    `;
+                    container.appendChild(itemRow);
+                }
+            });
+    
+            document.getElementById('cartBadgeCount').innerText = totalItems;
+            document.getElementById('cartTotalSum').innerText = totalSum.toLocaleString() + " so'm";
+    
+            if (totalItems === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Savat bo\'sh</p>';
+            }
+        }
+    
+        // --- MODAL DRAWER NAVIGATSIYA ---
+        const drawer = document.getElementById('cartDrawer');
+        const overlay = document.getElementById('cartOverlay');
+    
+        if(document.getElementById('openCart')) {
+            document.getElementById('openCart').addEventListener('click', () => {
+                if(drawer) drawer.classList.add('open');
+                if(overlay) overlay.style.display = 'block';
+            });
+        }
+    
+        const closeCartFn = () => {
+            if(drawer) drawer.classList.remove('open');
+            if(overlay) overlay.style.display = 'none';
+        };
+    
+        if(document.getElementById('closeCart')) document.getElementById('closeCart').addEventListener('click', closeCartFn);
+        if(overlay) overlay.addEventListener('click', closeCartFn);
+    
+        // Buyurtmani yuborish mantiqi
+        const submitOrderBtn = document.querySelector('.btn-submit-order');
+        if(submitOrderBtn) {
+            submitOrderBtn.addEventListener('click', function() {
+                const nameInput = document.querySelector('input[placeholder="Ismingiz"]');
+                const phoneInput = document.querySelector('input[placeholder="+998 (__) ___-__-__"]');
+                const addressInput = document.querySelector('input[placeholder="Ko\'cha, uy, kvartira"]');
+                const commentInput = document.querySelector('textarea[placeholder="Qo\'shimcha izoh (ixtiyoriy)"]');
+                const activeTab = document.querySelector('.del-tab.active');
+    
+                const name = nameInput ? nameInput.value : '';
+                const phone = phoneInput ? phoneInput.value : '';
+                const address = addressInput ? addressInput.value : '';
+                const comment = commentInput ? commentInput.value : '';
+                const deliveryType = activeTab && activeTab.innerText === "Yetkazib berish" ? "delivery" : "pickup";
+                
+                const totalSumText = document.getElementById('cartTotalSum').innerText;
+                const totalAmount = parseInt(totalSumText.replace(/[^0-9]/g, '')) || 0;
+                
+                if (Object.keys(cart).length === 0) {
+                    alert("Savatingiz bo'sh! Iltimos, mahsulot qo'shing.");
+                    return;
+                }
+    
+                if (!name || !phone || (deliveryType === 'delivery' && !address)) {
+                    alert("Iltimos, yulduzcha (*) qo'yilgan majburiy maydonlarni to'ldiring!");
+                    return;
+                }
+    
+                fetch('/api/order/create/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone,
+                        address: address,
+                        comment: comment,
+                        delivery_type: deliveryType,
+                        total_amount: totalAmount,
+                        cart: cart
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert("Rahmat! Buyurtma muvaffaqiyatli saqlandi!");
+                        cart = {};
+                        updateCartUI();
+                        closeCartFn();
+                    } else {
+                        alert("Xatolik: " + data.message);
+                    }
+                })
+                .catch(err => {
+                    alert("Server bilan bog'lanishda xatolik.");
+                });
+            });
+        }
+    
+        // Birinchi marta yuklanganda hamma mahsulotlarni ekranga chiqarish
+        renderProducts(productsDatabase);
+    </script>
+</body>
+</html>
